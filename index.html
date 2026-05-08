@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <title>10 Хурууны Дасгал</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding-top: 20px; }
+        .container { background: skyblue; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 850px; text-align: center; }
+        .score-display { margin-bottom: 20px; padding: 15px; background: #e8f5e9; border-radius: 15px; border: 2px solid #2e7d32; }
+        .score-label { font-size: 18px; color: #2e7d32; font-weight: bold; }
+        .score-number { font-size: 90px; font-weight: 900; color: #1b5e20; display: block; margin: 10px 0; }
+        #text-display { font-size: 22px; line-height: 1.8; background: #fff; border: 2px solid #eee; padding: 25px; border-radius: 12px; margin-bottom: 20px; text-align: left; height: 150px; overflow-y: auto; color: #444; }
+        .current-word { background-color: #fff9c4; border-bottom: 4px solid #fbc02d; padding: 0 5px; }
+        textarea { width: 100%; height: 100px; font-size: 22px; padding: 15px; border: 3px solid #dee2e6; border-radius: 12px; outline: none; box-sizing: border-box; }
+        textarea:focus { border-color: #1a73e8; background: #f8fbff; }
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .stat-item { background: #f8f9fa; padding: 10px; border-radius: 10px; font-size: 18px; font-weight: bold; }
+        button { background: #1a73e8; color: white; border: none; padding: 12px 35px; border-radius: 8px; cursor: pointer; font-size: 20px; font-weight: bold; }
+        #send-btn { background: #27ae60; display: none; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="score-display">
+        <span class="score-label">ЗӨВ БИЧСЭН ҮГ</span>
+        <span id="big-score" class="score-number">0</span>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        Цаг: <input type="number" id="time-set" value="300" style="width: 60px; font-size: 18px;"> сек
+        <button id="start-btn" onclick="startGame()">Эхлэх</button>
+    </div>
+
+    <div id="text-display">Эхлэх товчийг дарна уу...</div>
+    <textarea id="typing-input" placeholder="Бичиж эхлэх..." disabled></textarea>
+
+    <div class="stats-bar">
+        <div class="stat-item" style="color: #d32f2f;">Алдаа: <span id="wrong-cnt">0</span></div>
+        <div class="stat-item" style="color: #1a73e8;">Хурд: <span id="wpm">0</span> WPM</div>
+        <div class="stat-item" style="color: #455a64;">Цаг: <span id="timer">0</span>с</div>
+    </div>
+
+    <button id="send-btn" onclick="sendToForm()">Оноогоо Илгээх (Ирц бүртгүүлэх)</button>
+</div>
+
+<script>
+const story = `Эрт цагт нэгэн эцгийн хоёр хүүхэд холын уулнаас мод түүж ирэхээр явж байжээ. Явахад нь ээж нь хоёр хүүдээ замдаа идэж яв гэж нэг нэг боодолтой ааруул ээзгий өгөөд Хоорондоо эвтэй, ах нь дүүгээ асарч яв гэж захижээ. Ингээд ах дүү хоёр алсын замд гарчээ. Энэ хоёр хүүгийн ах нь алт дүү нь Мөнгө гэдэг нэртэй юм байжээ. Алт  Мөнгө хоёр замдаа их хүйтэн шуургатай шөнө хээр унтах болжээ. Мөнгө нь хэлж гэнэ. Ах аа, энэ хүйтэн шуургатай шөнө даарна шүү. Хоёулаа хадны агуй олж унтахыг бодъё  гэж хэлэв .Алт нь Миний дүүгийн хэлдэг зөв. Хоёулаа хоёр тийш явж агуй эрье. Чи энэ уулын өвөр лүү яв. Би уул өөд явъя  аль түрүүлж агуй олсон нь бие биеэ дуудъя гэв. Дүү нь За тэгье гэж зөвшөөрөөд хоёр тийшээ салаад хоргодож унтах хадны агуй эрэхээр явцгаажээ. Мөнгөд хадны агуй ер олдсонгүй. Унтахаар нөмөртэй газар олоод ахыгаа дууджээ. Юу ч дуугарсангүй. Алт нь уулын оройд гараад нэг дуулан агуй олжээ. Хэвтээд үзсэн чинь хоёр хүн арай багтахгүй болохоор би өөрөө дулаан унтвал бусад хүн хамаагүй гэж бодоод дүүгээ дуудсангүй агуйн мухарт орж тавтай унтаж гэнэ. Мөнгө ахыгаа хэзээ дуудах бол гэж чагнасаар суутал тас харанхуй шөнө болж цасан шуурга улам ширүүсжээ. Өвлийн хүйтэн шуурган дунд нимгэн хөдсөн дээлтэй Мөнгө хавчганатал чичирч айж даарахын эрхэнд ахыгаа олон удаа дуудсан боловч огт чимээ гарсангүй. Мөнгийн гар хуруу чичгэнэн хөлдөж үхэх шахаад байтал адуу эрж явсан өвгөн дайралдаж арваад настай бяцхан Мөнгө хүүг дулаан дэлэндээ хучиж хөлдөж үхэх аюулаас аварчээ. Тэр ууланд чоно элбэгтэй юм байжээ. Хоёр чоно үдэш агуйгаас босож шөнө айлуудын хот руу ан хийж яваад юу ч олсонгүй өлсгөлөндөө гутарсаар үүрэлдэг агуйдаа иртэл агуйд унтаж байгаа бяцхан хүүхдийг хараад тоймгүй баярлаж хэл амаа долоож идэхээр завдаж хэн нь эхлэн барих вэ гэж ярилцаж байжээ. Мөнгө хүү өвгөн адуучны хүчээр дааралгүй хоносон боловч ахыгаа харанхуйд төөрөөд хөлдөж үхсэн болов уу гэж бодсоор байгаад үүрийн цагаан гэгээгээр босож ахыгаа эрсээр хадны агуйн дэргэд ирээд агуй руу мөлхөж яваа хоёр чоныг үзээд чанга дуугаар хашхиртал цогтой хүүгийн дуугаар чоно зугтаад явчхав. Алт арай гэж сэрээд чонын барааг хараад уушги зүрх нь дэлбэрэх шахжээ. Ингээд ах дүү Алт Мөнгө хоёр үүрээр уулзжээ. Хэрэв Мөнгө нь эрж олоогүй бол Алтыг чоно яах байсан бэ Та нар сайн бод. Энэ юунаас болов.`;
+
+const words = story.split(/\s+/);
+let wordIdx = 0, timer, timeLeft;
+let correctWords = 0, wrongWords = 0;
+
+const input = document.getElementById('typing-input');
+const display = document.getElementById('text-display');
+const score = document.getElementById('big-score');
+const timerText = document.getElementById('timer');
+
+function startGame() {
+    clearInterval(timer);
+    wordIdx = 0; correctWords = 0; wrongWords = 0;
+    timeLeft = parseInt(document.getElementById('time-set').value) || 60;
+    
+    score.innerText = "0";
+    document.getElementById('wrong-cnt').innerText = "0";
+    document.getElementById('wpm').innerText = "0";
+    document.getElementById('send-btn').style.display = "none";
+    
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+    
+    renderText();
+    timerText.innerText = timeLeft;
+    timer = setInterval(countDown, 1000);
+}
+
+function renderText() {
+    display.innerHTML = words.map((w, i) => {
+        let cls = i === wordIdx ? 'current-word' : (i < wordIdx ? 'correct-history' : '');
+        return `<span class="${cls}">${w}</span>`;
+    }).join(" ");
+    
+    const curr = document.querySelector('.current-word');
+    if (curr) curr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function countDown() {
+    timeLeft--;
+    timerText.innerText = timeLeft;
+    if (timeLeft <= 0) endGame();
+}
+
+input.addEventListener('input', (e) => {
+    if (input.value.endsWith(" ")) {
+        const typed = input.value.trim();
+        if (typed === words[wordIdx]) {
+            correctWords++;
+            score.innerText = correctWords;
+        } else {
+            wrongWords++;
+            document.getElementById('wrong-cnt').innerText = wrongWords;
+        }
+        wordIdx++;
+        input.value = "";
+        renderText();
+        
+        const timePassed = (parseInt(document.getElementById('time-set').value) - timeLeft) / 60;
+        document.getElementById('wpm').innerText = Math.round(correctWords / (timePassed || 1));
+        
+        if (wordIdx >= words.length) endGame();
+    }
+});
+
+function endGame() {
+    clearInterval(timer);
+    input.disabled = true;
+    document.getElementById('send-btn').style.display = "inline-block";
+    alert("Хугацаа дууслаа! Оноогоо илгээх товчийг дарна уу.");
+}
+
+function sendToForm() {
+    const correctCnt = document.getElementById('big-score').innerText;
+    const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdu8I1BTFe7l2v8dJGNWFn7eOxKoqWKUePqkiuzkwdc-3vFFg/formResponse";
+    
+    // ЭНД ӨӨРИЙН entry ID-Г ЗААВАЛ СОЛЬЖ БИЧээрэй
+    const entryId = "entry.19650556"; 
+    
+    const finalUrl = `${formUrl}?${entryId}=${correctCnt}&submit=Submit`;
+    window.open(finalUrl, '_blank');
+}
+</script>
+</body>
+</html>
